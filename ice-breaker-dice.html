@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF7EC">
+<title>Ice Breaker Dice · Speaking practice</title>
+<meta name="description" content="A free speaking-practice game for upper-intermediate (B2) English learners. Throw the dice, listen, talk, and get instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7EC; --card:#FFFFFF; --ink:#2B1740; --muted:#6F6283; --line:#EADFCF;
+  --c1:#FF5A5F; --c2:#FFA41B; --c3:#8B5CF6; --c4:#22A6F2; --c5:#1FB26B; --c6:#FF6FB1;
+  --cc:var(--c1); --ccsoft:rgba(255,90,95,.14); --ccfg:#fff;
+  --shadow:0 12px 30px rgba(43,23,64,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font:400 1rem/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:
+    radial-gradient(circle at 8% 6%, rgba(255,164,27,.20), transparent 38%),
+    radial-gradient(circle at 96% 2%, rgba(139,92,246,.16), transparent 40%),
+    radial-gradient(circle at 90% 96%, rgba(34,166,242,.16), transparent 40%),
+    radial-gradient(circle at 4% 92%, rgba(255,111,177,.16), transparent 38%),
+    var(--bg);
+  min-height:100vh;
+}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.hidden{display:none!important}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand h1{font:800 clamp(1.7rem,5vw,2.5rem)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.brand p{margin:.25rem 0 0;color:var(--muted);font-size:.95rem}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{font:500 .8rem 'IBM Plex Mono',monospace;background:#fff;border:2px solid var(--line);border-radius:999px;padding:.35em .9em;color:var(--muted)}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:1.15rem;cursor:pointer}
+
+/* cards */
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px 24px;margin-top:16px}
+.card h2{font:800 1.4rem/1.2 Fraunces,Georgia,serif;margin:0 0 12px}
+.card h3{font:600 .8rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 0 8px}
+.small{font-size:.9rem;color:var(--muted)}
+
+/* buttons */
+.btn{font:600 1rem Inter,sans-serif;border:0;border-radius:999px;padding:.8em 1.4em;background:var(--ink);color:#fff;cursor:pointer;
+  box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s, box-shadow .08s, filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn.big{font-size:1.15rem;padding:.95em 1.9em}
+.btn.accent{background:var(--cc);color:var(--ccfg)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.small{font-size:.88rem;padding:.55em 1.05em;box-shadow:none}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center;text-align:center}
+
+/* dice */
+.stage{text-align:center;padding-top:10px;padding-bottom:26px}
+.dicebtn{--s:clamp(120px,30vw,168px);background:none;border:0;padding:0;margin:44px auto 6px;display:block;width:var(--s);height:var(--s);
+  perspective:850px;cursor:pointer}
+.toss{width:100%;height:100%;transform-style:preserve-3d}
+.tilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(28deg) rotateZ(0deg);transition:transform 1.7s ease}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.7s cubic-bezier(.2,.8,.25,1.08)}
+.face{position:absolute;inset:0;border-radius:22px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:15%;
+  backface-visibility:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%),var(--fc);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.35), inset 0 -10px 18px rgba(0,0,0,.14)}
+.f1{transform:translateZ(calc(var(--s)/2))}
+.f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.f3{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.f4{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.f5{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.pip{place-self:center;width:74%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2), inset 0 -3px 5px rgba(0,0,0,.12)}
+.toss.go{animation:toss 1.7s both}
+@keyframes toss{
+  0%{transform:translateY(0);animation-timing-function:ease-out}
+  22%{transform:translateY(-120px);animation-timing-function:ease-in}
+  45%{transform:translateY(0) scale(1.08,.92);animation-timing-function:ease-out}
+  58%{transform:translateY(-46px) scale(1,1);animation-timing-function:ease-in}
+  72%{transform:translateY(0) scale(1.05,.95);animation-timing-function:ease-out}
+  82%{transform:translateY(-14px);animation-timing-function:ease-in}
+  92%{transform:translateY(0) scale(1.02,.98)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.shadow{width:calc(clamp(120px,30vw,168px)*.8);height:16px;margin:10px auto 22px;border-radius:50%;background:rgba(43,23,64,.18);filter:blur(5px)}
+.shadow.go{animation:shad 1.7s both}
+@keyframes shad{0%,45%,72%,100%{transform:scale(1);opacity:1}22%{transform:scale(.55);opacity:.5}58%{transform:scale(.8);opacity:.8}82%{transform:scale(.92);opacity:.9}}
+.hint{margin:12px 0 0;color:var(--muted);font-size:.92rem}
+
+/* prompt card */
+.chip{display:inline-flex;gap:8px;align-items:center;font:700 .95rem Inter,sans-serif;padding:.4em 1em;border-radius:999px;background:var(--ccsoft);border:2px solid var(--cc)}
+.chip small{font-weight:500;color:var(--muted)}
+.host{display:flex;align-items:center;gap:14px;margin:16px 0 8px}
+.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 1.5rem Fraunces,serif;flex:none;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hostname{font-weight:700}
+.wave{display:flex;gap:4px;align-items:flex-end;height:22px;margin-top:4px}
+.wave i{display:block;width:5px;height:6px;border-radius:3px;background:var(--cc);opacity:.45}
+.wave.on i{animation:bar .7s ease-in-out infinite;opacity:1}
+.wave.on i:nth-child(2){animation-delay:.1s}.wave.on i:nth-child(3){animation-delay:.2s}
+.wave.on i:nth-child(4){animation-delay:.3s}.wave.on i:nth-child(5){animation-delay:.4s}
+@keyframes bar{0%,100%{height:6px}50%{height:22px}}
+.subs{background:#FBF5EA;border-left:6px solid var(--cc);border-radius:14px;padding:14px 16px;margin:12px 0 4px;font:600 1.15rem/1.45 Fraunces,Georgia,serif}
+.subs.off{font:400 .95rem Inter,sans-serif;color:var(--muted);border-left-style:dashed}
+.switch{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer;user-select:none}
+.switch input{width:20px;height:20px;accent-color:var(--cc)}
+
+/* timer */
+.talk{text-align:center}
+.ringwrap{position:relative;width:150px;height:150px;margin:6px auto 4px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringwrap .bg{stroke:var(--line)}
+.ringwrap .fg{stroke:var(--cc);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.time{position:absolute;inset:0;display:grid;place-items:center;font:500 1.9rem 'IBM Plex Mono',monospace}
+.rec{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.rec b{width:12px;height:12px;border-radius:50%;background:var(--c1);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.transcript{text-align:left;min-height:84px;background:#FBF5EA;border-left:6px solid var(--cc);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:1.02rem}
+.transcript .interim{color:var(--muted);font-style:italic}
+
+/* results */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--ccsoft);border-radius:18px;padding:14px 8px;text-align:center}
+.tile b{display:block;font:800 1.7rem/1.1 Fraunces,serif}
+.tile span{font:500 .7rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{font:500 .92rem Inter,sans-serif;border:2px dashed #D9CCB8;border-radius:999px;padding:.35em .9em;background:#fff;color:var(--ink)}
+button.pchip{cursor:pointer}
+.pchip.used{border:2px solid var(--c5);background:#E4F7EC}
+.pchip.used::before{content:"✓ ";color:var(--c5);font-weight:700}
+.lchip{font:500 .85rem Inter,sans-serif;background:var(--ccsoft);border-radius:999px;padding:.25em .8em}
+details summary{cursor:pointer;font-weight:600}
+.follow{border-top:2px dashed var(--line);margin-top:20px;padding-top:6px}
+audio{width:100%;margin-top:8px}
+.rate{font-size:2rem;background:#fff;border:2px solid var(--line);border-radius:18px;padding:.2em .5em;cursor:pointer}
+.rate:hover,.rate[aria-pressed=true]{border-color:var(--cc);background:var(--ccsoft)}
+.note{background:#FFF1D6;border-radius:14px;padding:10px 14px;font-size:.92rem;margin-top:12px}
+
+/* dialog */
+dialog{border:0;border-radius:26px;padding:24px;width:min(92vw,480px);box-shadow:0 24px 60px rgba(43,23,64,.35);color:var(--ink);font-family:Inter,sans-serif}
+dialog::backdrop{background:rgba(43,23,64,.45)}
+dialog h2{font:800 1.4rem Fraunces,serif;margin:0 0 14px}
+dialog label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 4px}
+dialog select,dialog input[type=range]{width:100%;font:inherit;padding:.5em;border-radius:12px;border:2px solid var(--line);background:#fff}
+dialog input[type=range]{padding:0}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:.85rem}
+
+@media (max-width:520px){
+  .card{padding:18px 16px;border-radius:22px}
+  .tile b{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .cube,.tilt{transition-duration:.01s!important}
+  .toss.go,.shadow.go,.wave.on i,.rec b{animation:none!important}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">This page needs JavaScript to run.</p></noscript>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <h1>Ice Breaker Dice</h1>
+    <p>Throw the dice. Listen. Talk. Keep going.</p>
+    <div class="dots" aria-hidden="true">
+      <i style="background:#FF5A5F"></i><i style="background:#FFA41B"></i><i style="background:#8B5CF6"></i>
+      <i style="background:#22A6F2"></i><i style="background:#1FB26B"></i><i style="background:#FF6FB1"></i>
+    </div>
+  </div>
+  <div class="tools">
+    <span class="pill" id="tally" aria-live="polite">Throws 0 · Talk 0:00</span>
+    <button class="iconbtn" id="openSettings" aria-label="Settings" title="Settings">⚙️</button>
+  </div>
+</header>
+
+<!-- STAGE -->
+<section class="card stage" id="stage">
+  <button class="dicebtn" id="diceBtn" aria-label="Throw the dice">
+    <div class="toss" id="toss"><div class="tilt" id="tilt"><div class="cube" id="cube"></div></div></div>
+  </button>
+  <div class="shadow" id="shadow"></div>
+  <button class="btn big accent" id="rollBtn">🎲 Throw the dice</button>
+  <p class="hint" id="hint">Tap the dice or the button. You will hear a prompt, then it is your turn to talk.</p>
+</section>
+
+<!-- PROMPT -->
+<section class="card hidden" id="promptCard" aria-live="polite">
+  <div class="chip" id="catChip"></div>
+  <div class="host">
+    <div class="avatar" id="avatar">E</div>
+    <div>
+      <div class="hostname" id="hostName">Ellie says…</div>
+      <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="subs off" id="subs"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn ghost small" id="replay">▶ Replay</button>
+    <button class="btn ghost small" id="slow">🐢 Slower</button>
+    <button class="btn ghost small" id="skip">↻ Another prompt</button>
+    <label class="switch"><input type="checkbox" id="subsToggle"> Subtitles</label>
+  </div>
+  <div class="row center" style="margin-top:22px">
+    <button class="btn big accent" id="startTalk">🎙️ My turn to talk</button>
+  </div>
+</section>
+
+<!-- TALK -->
+<section class="card talk hidden" id="talkCard">
+  <div class="rec" id="recLabel"><b></b><span id="recText">Listening…</span></div>
+  <div class="ringwrap">
+    <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+      <circle class="bg" cx="75" cy="75" r="64" fill="none" stroke-width="11"/>
+      <circle class="fg" id="ring" cx="75" cy="75" r="64" fill="none" stroke-width="11" stroke-dasharray="402.1" stroke-dashoffset="0"/>
+    </svg>
+    <div class="time" id="time">1:00</div>
+  </div>
+  <p class="small" id="status">Keep going. There are no wrong answers.</p>
+  <div class="transcript" id="live" aria-live="polite"></div>
+  <div class="note hidden" id="fallbackNote"></div>
+  <div class="row center" style="margin-top:14px">
+    <button class="btn big" id="doneBtn">✅ I'm done</button>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="card hidden" id="resultCard">
+  <h2 id="resTitle">How it went</h2>
+  <div class="stats">
+    <div class="tile"><b id="sTime">0:00</b><span>Time</span></div>
+    <div class="tile"><b id="sWords">0</b><span>Words</span></div>
+    <div class="tile"><b id="sPace">0</b><span>Words / min</span></div>
+  </div>
+  <p id="paceNote" style="margin:12px 0 0"></p>
+
+  <h3>Useful language for this topic</h3>
+  <div class="chips" id="phraseChips"></div>
+  <p class="small" id="phraseNote" style="margin:8px 0 0"></p>
+
+  <div id="linkBox">
+    <h3>Linking words you used</h3>
+    <div class="chips" id="linkChips"></div>
+  </div>
+
+  <h3>What the computer heard</h3>
+  <details open><summary>Show / hide</summary>
+    <p id="heard" style="margin:10px 0 0"></p>
+    <audio id="player" controls class="hidden"></audio>
+  </details>
+  <p class="small" id="heardNote" style="margin:8px 0 0">Speech recognition makes mistakes, especially with names and accents. Use this as a guide, not a grade.</p>
+
+  <div class="follow" id="followBox">
+    <div class="host">
+      <div class="avatar" id="fuAvatar">M</div>
+      <div>
+        <div class="hostname" id="fuName">Max has a follow-up…</div>
+        <div class="wave" id="fuWave"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="subs off" id="fuSubs"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost small" id="fuReplay">▶ Replay</button>
+      <button class="btn accent big" id="answerFollow">🎙️ Answer the follow-up</button>
+      <button class="btn ghost small" id="finishHere">Skip the follow-up</button>
+    </div>
+  </div>
+  <div class="row center hidden" id="endRow" style="margin-top:20px">
+    <button class="btn accent big" id="endBtn">See my summary</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="card center hidden" id="finalCard" style="text-align:center">
+  <h2>Nicely done 🎉</h2>
+  <p id="finalText" style="font-size:1.1rem"></p>
+  <h3 style="text-align:center">How did it feel?</h3>
+  <div class="row center">
+    <button class="rate" data-r="1" aria-pressed="false" aria-label="Tough">😅</button>
+    <button class="rate" data-r="2" aria-pressed="false" aria-label="Good">🙂</button>
+    <button class="rate" data-r="3" aria-pressed="false" aria-label="Great">😎</button>
+  </div>
+  <p id="rateMsg" class="small" style="min-height:1.5em"></p>
+  <button class="btn big accent" id="againBtn">🎲 Throw again</button>
+</section>
+
+<footer>
+  A free speaking-practice tool for upper-intermediate (B2) learners. Use it as you like.
+  <!-- Add your name / blog link here if you wish -->
+</footer>
+</div>
+
+<!-- SETTINGS -->
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <label for="optTime">Answer time</label>
+    <select id="optTime">
+      <option value="30">30 seconds</option>
+      <option value="45">45 seconds</option>
+      <option value="60" selected>60 seconds</option>
+      <option value="90">90 seconds</option>
+    </select>
+    <label for="optRate">Voice speed</label>
+    <input type="range" id="optRate" min="0.7" max="1.1" step="0.05" value="0.92">
+    <label for="vf">Woman's voice (Ellie)</label>
+    <select id="vf"></select>
+    <label for="vm">Man's voice (Max)</label>
+    <select id="vm"></select>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="btn ghost small" id="testF">Test Ellie</button>
+      <button type="button" class="btn ghost small" id="testM">Test Max</button>
+    </div>
+    <label for="optAccent">Recognise my English as</label>
+    <select id="optAccent">
+      <option value="en-GB">British</option>
+      <option value="en-US">American</option>
+      <option value="en-IE">Irish</option>
+      <option value="en-AU">Australian</option>
+      <option value="en-IN">Indian</option>
+    </select>
+    <label class="switch" style="margin-top:16px"><input type="checkbox" id="optSfx" checked> Dice sound</label>
+    <p class="small" style="margin-top:16px">
+      Voices come from your device or browser. Speech recognition works in Chrome and Edge (and partly in Safari).
+      In those browsers the audio is processed by the browser's own speech service; this page stores nothing.
+    </p>
+    <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" value="close">Close</button></div>
+  </form>
+</dialog>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('icd_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem('icd_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const soft=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`};
+
+/* ---------------- CONTENT ---------------- */
+const CATS=[
+ {id:1,name:"Would you rather…",emoji:"🤔",color:"#FF5A5F",fg:"#fff",tag:"Choose and defend it",
+  prompts:[
+   "Would you rather give up your phone for a whole year, or give up travelling for a whole year? Convince us.",
+   "Would you rather speak every language in the world, or play every musical instrument perfectly? Explain your choice.",
+   "Would you rather always know exactly what time it is, or always know exactly what the weather will be? Which one would change your life more?",
+   "Would you rather live in a tiny flat in the middle of a vibrant city, or in a big house in the middle of nowhere? Tell us why.",
+   "Would you rather never have to sleep, or never have to eat? Think about what you would do with the extra time, or the extra freedom.",
+   "Would you rather have a job you love that pays very little, or a job you find boring that pays very well? Where would you draw the line?",
+   "Would you rather meet your ancestors, or meet your great-great-grandchildren? What would you ask them?",
+   "Would you rather be famous for something embarrassing, or completely unknown for something brilliant? Defend your choice."],
+  follow:[
+   "Now, what would the people closest to you choose?",
+   "Imagine you had picked the other option. What would be the worst day of it?",
+   "Would you still choose the same if it lasted ten years instead of one?",
+   "What is the strongest argument against your own choice?"],
+  lang:[
+   {t:"I'd rather…",m:["i'd rather","i would rather","id rather"]},
+   {t:"On the one hand… on the other",m:["on the one hand","on the other hand"]},
+   {t:"The main upside is…",m:["the upside","the main advantage","the advantage","the benefit","the main upside"]},
+   {t:"If it were up to me…",m:["if it were up to me","if it was up to me","up to me"]},
+   {t:"I couldn't bear to…",m:["couldn't bear","could not bear","couldn't stand","can't stand","cannot stand"]},
+   {t:"At the end of the day…",m:["at the end of the day"]}]},
+ {id:2,name:"A memory",emoji:"🕰️",color:"#FFA41B",fg:"#2B1740",tag:"Tell us a story",
+  prompts:[
+   "Tell us about a time you got completely lost. Where were you, and how did you find your way back?",
+   "Think of the best meal you have ever had. Where were you, who was with you, and what made it so special?",
+   "Describe a teacher who changed the way you think. What did they do that was different?",
+   "Tell us about a time you were really embarrassed, but can laugh about it now.",
+   "Describe a smell that takes you straight back to your childhood. What does it make you remember?",
+   "Tell us about a journey that did not go as planned. What went wrong, and what did you learn?",
+   "Talk about a gift you gave, or received, that you will never forget.",
+   "Think of a time you changed your mind about something important. What made you do it?"],
+  follow:[
+   "How did you feel at the time, and how do you feel about it now?",
+   "Who else was there, and what would they say if I asked them?",
+   "If you could go back and change one detail, what would it be?",
+   "What did that moment teach you that you still use today?"],
+  lang:[
+   {t:"It all started when…",m:["it all started","it started when","it began when"]},
+   {t:"I'll never forget…",m:["never forget","never going to forget"]},
+   {t:"Looking back…",m:["looking back","in hindsight"]},
+   {t:"Little did I know…",m:["little did i know"]},
+   {t:"I can still picture…",m:["i can still picture","i can still see","i can still remember","i still remember","vividly"]},
+   {t:"As it turned out…",m:["as it turned out","in the end","eventually"]}]},
+ {id:3,name:"Hot take",emoji:"🔥",color:"#8B5CF6",fg:"#fff",tag:"Agree or disagree",
+  prompts:[
+   "Hot take: working from home is making us worse colleagues. Do you agree or disagree?",
+   "Hot take: nobody reads the terms and conditions, and that is a much bigger problem than we admit. Do you agree?",
+   "Hot take: handwriting should still be taught in schools. Agree or disagree?",
+   "Hot take: the best way to learn a language is to live abroad, and nothing else comes close. What is your view?",
+   "Hot take: social media has made us more lonely, not less. Where do you stand?",
+   "Hot take: most people who say they love silence secretly cannot stand it. Do you agree?",
+   "Hot take: tourism is destroying the very places we love to visit. Is that fair?",
+   "Hot take: young people today have it harder than their parents did. Agree or disagree?"],
+  follow:[
+   "Give us the best argument from the opposite side.",
+   "Has your opinion on this changed over the years?",
+   "Can you think of a real example that supports your view?",
+   "Who would disagree with you most strongly, and what would they say?"],
+  lang:[
+   {t:"To be fair…",m:["to be fair"]},
+   {t:"The way I see it…",m:["the way i see it","as i see it","in my view","in my opinion","from my point of view"]},
+   {t:"I see it differently",m:["see it differently","i disagree","i don't agree","i do not agree"]},
+   {t:"Having said that…",m:["having said that","that said","even so","nevertheless"]},
+   {t:"For instance…",m:["for instance","for example","such as"]},
+   {t:"It all depends on…",m:["it depends","depends on"]}]},
+ {id:4,name:"Imagine…",emoji:"🚀",color:"#22A6F2",fg:"#fff",tag:"Let your mind wander",
+  prompts:[
+   "Imagine you can have dinner with anyone from history, but only one person. Who do you invite, and what is the first question you ask?",
+   "Imagine you wake up tomorrow and you are the mayor of your town. What is the first thing you change?",
+   "Imagine you can live in any decade of the past for one year. Which do you choose, and what do you miss most about today?",
+   "Imagine you have an extra free day every week that nobody else has. How do you spend it?",
+   "Imagine you are given a million euros, but you must give half of it away within a week. What do you do?",
+   "Imagine you could talk to your younger self for one minute. What do you say?",
+   "Imagine a world with no screens at all for a month. What would be better, and what would go wrong?",
+   "Imagine you could design the perfect school from scratch. What would a normal day look like?"],
+  follow:[
+   "What could go wrong with that plan?",
+   "Who would you tell first, and how would they react?",
+   "Now make it more realistic. What is the smallest version of this you could actually do?",
+   "And what would you do on day two?"],
+  lang:[
+   {t:"If I had… I would…",m:["if i had","if i could","if i were","if i was"]},
+   {t:"Let's say…",m:["let's say","let us say","suppose","supposing","imagine that"]},
+   {t:"I'd probably…",m:["i'd probably","i would probably","i'd definitely","i would definitely"]},
+   {t:"That would mean…",m:["that would mean","which would mean","that would be"]},
+   {t:"The first thing I'd do…",m:["first thing i'd do","first thing i would do","first of all"]},
+   {t:"Then again…",m:["then again","on second thought","on the other hand"]}]},
+ {id:5,name:"What would you do?",emoji:"⚖️",color:"#1FB26B",fg:"#fff",tag:"A small dilemma",
+  prompts:[
+   "You find a wallet with two hundred euros in it and no ID. What do you do? And what would your grandmother have done?",
+   "A close friend asks for your honest opinion about a business idea that you think is terrible. What do you say?",
+   "You see a colleague taking credit for someone else's work. Do you speak up? How?",
+   "You are offered your dream job, but it means moving to a country where you do not know anyone. Do you go?",
+   "A stranger on the train is having a loud, private argument on the phone. Do you do anything?",
+   "You realise a shop assistant has given you too much change. It is only a few euros. What do you do?",
+   "Your best friend's partner tells you a secret that your friend would want to know. What do you do?",
+   "You are invited to two events on the same evening: a friend's birthday and a family gathering. How do you decide?"],
+  follow:[
+   "What would the other person say about your decision?",
+   "Would your answer change if nobody could ever find out?",
+   "Would you have answered differently ten years ago?",
+   "What would your closest friend do in your place?"],
+  lang:[
+   {t:"I'd feel I had to…",m:["i'd feel","i would feel","i'd have to","i would have to"]},
+   {t:"It depends on whether…",m:["it depends","depends on whether"]},
+   {t:"Under no circumstances…",m:["under no circumstances","by no means","no way"]},
+   {t:"The right thing to do is…",m:["the right thing","the honest thing","the fair thing","the best thing to do"]},
+   {t:"I'd think twice before…",m:["think twice","hesitate","weigh up","weigh the"]},
+   {t:"On balance…",m:["on balance","all things considered","all in all"]}]},
+ {id:6,name:"Wild card",emoji:"🎁",color:"#FF6FB1",fg:"#fff",tag:"Expect the unexpected",
+  prompts:[
+   "If your life were a film, what genre would it be, and who would play you?",
+   "You have thirty seconds to sell us the most boring object on your desk. Go!",
+   "Invent a new festival for your town. What is it called, and what happens?",
+   "What is the most useless talent you have? Give us a demonstration, in words.",
+   "If animals could talk, which one would be the rudest, and which one the wisest?",
+   "Describe the perfect Sunday, but with one terrible twist.",
+   "Tell us the plot of a film you have never seen, based only on its title: 'The Last Bus to Nowhere'.",
+   "What is one thing that everyone seems to love, but you simply do not understand?"],
+  follow:[
+   "Now tell us the story behind that.",
+   "Convince someone who is completely uninterested.",
+   "Take it one step further. What is the funniest thing that could happen next?",
+   "If you had to explain it to a ten-year-old, how would you put it?"],
+  lang:[
+   {t:"Believe it or not…",m:["believe it or not"]},
+   {t:"To cut a long story short…",m:["long story short","cut a long story","to sum up"]},
+   {t:"Picture this:",m:["picture this","imagine this","imagine that"]},
+   {t:"It reminds me of…",m:["reminds me","reminded me"]},
+   {t:"The funny thing is…",m:["the funny thing","funnily enough","ironically"]},
+   {t:"Honestly…",m:["honestly","to be honest","frankly"]}]}
+];
+
+const LINKS=["because","although","though","even though","however","but","while","whereas","unless","since","despite","in spite of","instead","otherwise","therefore","besides","anyway","as a result","as long as","apart from","in case","what's more","on top of that","that's why","so that"]
+  .sort((a,b)=>b.length-a.length);
+const LINK_RE=new RegExp('\\b(?:'+LINKS.join('|')+')\\b','g');
+
+const KEYS=[
+ {re:/\b(mother|father|mum|mom|dad|grandmother|grandfather|grandma|grandpa|parents|family)\b/,q:"You mentioned your family. How would they have reacted?"},
+ {re:/\b(money|euros|salary|rich|expensive|cost|pay)\b/,q:"You brought up money. How important is it to you, really?"},
+ {re:/\b(friend|friends)\b/,q:"You mentioned a friend. What would they say about all this?"},
+ {re:/\b(work|job|boss|colleague|colleagues|office)\b/,q:"You touched on work. How much does your job shape the way you think about this?"},
+ {re:/\b(travel|trip|journey|abroad|country|city)\b/,q:"You mentioned travel. Where would you go next, and why?"},
+ {re:/\b(school|teacher|student|learn|learning|study)\b/,q:"You mentioned learning. What is the best lesson you have had outside a classroom?"},
+ {re:/\b(afraid|scared|fear|nervous|worried|worry)\b/,q:"You mentioned worry. What exactly is the worst that could happen?"},
+ {re:/\b(happy|enjoy|love|loved|passion|passionate)\b/,q:"You sound passionate. What exactly makes you feel that way?"}
+];
+const LEADS=["Interesting!","Hmm, I see.","Fair enough.","That is a good point.","Really? Tell me more."];
+const SHORT_LEADS=["Take your time. There is no rush.","That was a short one!","Let's stretch it a little."];
+
+const HOST={f:{name:"Ellie",initial:"E",color:"#E0489A"},m:{name:"Max",initial:"M",color:"#1B86C8"}};
+
+/* ---------------- STATE ---------------- */
+const S={
+  rolls:0,lastFace:0,rolling:false,decks:{},cat:null,prompt:"",followup:"",host:'f',
+  subs:false,round:1,rounds:[],totalSecs:0,
+  voice:{f:null,m:null,any:null},rate:.92,accent:'en-GB',sfx:true,limit:60,
+  speakTok:0,rec:null,recording:false,finishing:false,startTime:0,tick:null,limitSecs:60,
+  final:'',interim:'',media:null,chunks:[],audioURL:null,fallback:false,ticked:[]
+};
+const synth=window.speechSynthesis||null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+
+/* ---------------- DICE ---------------- */
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const cube=$('#cube');
+CATS.forEach((c,i)=>{
+  const f=document.createElement('div');f.className='face f'+(i+1);f.style.setProperty('--fc',c.color);
+  PIPS[i+1].forEach(p=>{const d=document.createElement('span');d.className='pip';d.style.gridRow=Math.ceil(p/3);d.style.gridColumn=((p-1)%3)+1;f.appendChild(d)});
+  cube.appendChild(f);
+});
+const TARGET={1:[0,0],2:[0,-90],3:[90,0],4:[-90,0],5:[0,90],6:[0,180]};
+let cx=0,cy=0;
+const nextAngle=(cur,t)=>cur+((((t-cur)%360)+360)%360)+360*(2+Math.floor(Math.random()*2));
+
+let actx=null;
+function rattle(){
+  if(!S.sfx)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t0=actx.currentTime;let t=0;
+    for(let i=0;i<9;i++){
+      t+=0.07+i*0.02;
+      const len=Math.floor(actx.sampleRate*0.05),buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);
+      for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,3);
+      const src=actx.createBufferSource();src.buffer=buf;
+      const g=actx.createGain();g.gain.value=.35*(1-i/12);
+      const f=actx.createBiquadFilter();f.type='bandpass';f.frequency.value=1200+Math.random()*1800;
+      src.connect(f);f.connect(g);g.connect(actx.destination);src.start(t0+t);
+    }
+  }catch(e){}
+}
+
+function pickFace(){let f;do{f=1+Math.floor(Math.random()*6)}while(f===S.lastFace);return f}
+
+function roll(){
+  if(S.rolling)return;
+  S.rolling=true;
+  stopAll();
+  ['promptCard','talkCard','resultCard','finalCard'].forEach(id=>$('#'+id).classList.add('hidden'));
+  const face=pickFace();S.lastFace=face;
+  const cat=CATS[face-1];
+  const [tx,ty]=TARGET[face];
+  cx=nextAngle(cx,tx);cy=nextAngle(cy,ty);
+  cube.style.transform=`rotateX(${cx}deg) rotateY(${cy}deg)`;
+  const rx=-8-Math.random()*14,ry=(Math.random()*48-24),rz=(Math.random()*16-8);
+  $('#tilt').style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+  ['toss','shadow'].forEach(id=>{const e=$('#'+id);e.classList.remove('go');void e.offsetWidth;e.classList.add('go')});
+  rattle();
+  $('#rollBtn').disabled=true;
+  setTimeout(()=>{S.rolling=false;$('#rollBtn').disabled=false;$('#rollBtn').textContent='🎲 Throw again';reveal(cat)},reduceMotion?200:1800);
+}
+
+function draw(cat){
+  if(!S.decks[cat.id]||!S.decks[cat.id].length)S.decks[cat.id]=shuffle(cat.prompts.map((_,i)=>i));
+  return cat.prompts[S.decks[cat.id].pop()];
+}
+
+/* ---------------- COLOUR ---------------- */
+function setAccent(cat){
+  const r=document.documentElement.style;
+  r.setProperty('--cc',cat.color);r.setProperty('--ccsoft',soft(cat.color,.15));r.setProperty('--ccfg',cat.fg);
+}
+
+/* ---------------- VOICES ---------------- */
+const FEM=/\b(samantha|victoria|karen|moira|tessa|fiona|serena|susan|zira|hazel|libby|sonia|aria|jenny|catherine|linda|heather|emma|amy|female|kate|allison|ava|joanna|kendra|kimberly|salli|ivy|nicole|olivia|natasha|clara|mia|molly|neerja|eva|martha|bella|jessica|sara|sarah|lisa)\b/i;
+const MAS=/\b(daniel|alex|fred|oliver|tom|david|mark|george|ryan|guy|arthur|aaron|james|richard|male|gordon|rishi|thomas|brian|matthew|joey|justin|russell|liam|william|eric|davis|connor|prabhat|ralph|bruce)\b/i;
+let voices=[];
+const vscore=v=>(/natural|neural|online/i.test(v.name)?3:0)+(/^en[-_]GB/i.test(v.lang)?2:/^en[-_](US|IE|AU)/i.test(v.lang)?1:0);
+function autoPick(w){
+  const re=w==='f'?FEM:MAS;
+  const c=voices.filter(v=>re.test(v.name)&&!(w==='m'&&FEM.test(v.name))).sort((a,b)=>vscore(b)-vscore(a));
+  return c[0]||null;
+}
+function resolveVoices(){
+  ['f','m'].forEach(w=>{
+    const name=store.get('voice_'+w,'');
+    S.voice[w]=(name&&voices.find(v=>v.name===name))||autoPick(w);
+  });
+  S.voice.any=voices.slice().sort((a,b)=>vscore(b)-vscore(a))[0]||null;
+}
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+  ['f','m'].forEach(w=>{
+    const sel=$('#v'+w);sel.innerHTML='';sel.add(new Option('Automatic',''));
+    voices.forEach(v=>sel.add(new Option(`${v.name} (${v.lang})`,v.name)));
+    sel.value=store.get('voice_'+w,'');
+  });
+  resolveVoices();
+}
+if(synth){loadVoices();synth.addEventListener&&synth.addEventListener('voiceschanged',loadVoices)}
+
+function setWave(el,on){el.classList.toggle('on',!!on)}
+function speak(text,who,wave,{rate=null,onend=null}={}){
+  if(!synth){onend&&onend();return}
+  const tok=++S.speakTok;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=S.voice[who]||S.voice.any;
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+  const fv=S.voice.f||S.voice.any,mv=S.voice.m||S.voice.any;
+  u.pitch=(fv===mv)?(who==='f'?1.35:.7):1;
+  u.rate=rate||S.rate;
+  const done=()=>{if(tok!==S.speakTok)return;setWave(wave,false);onend&&onend()};
+  u.onstart=()=>{if(tok===S.speakTok)setWave(wave,true)};
+  u.onend=done;u.onerror=done;
+  setTimeout(()=>{if(tok===S.speakTok)synth.speak(u)},70);
+}
+function stopSpeech(){S.speakTok++;if(synth)synth.cancel();setWave($('#wave'),false);setWave($('#fuWave'),false)}
+
+/* ---------------- SUBTITLES ---------------- */
+function renderSubs(){
+  const noTTS=!synth;
+  [['#subs',S.prompt],['#fuSubs',S.followup]].forEach(([sel,text])=>{
+    const el=$(sel);
+    if(S.subs||noTTS){el.className='subs';el.textContent=text||''}
+    else{el.className='subs off';el.textContent='🔇 Subtitles are off. Listen first, and switch them on if you need help.'}
+  });
+  $('#subsToggle').checked=S.subs||noTTS;
+}
+
+/* ---------------- REVEAL ---------------- */
+function reveal(cat){
+  S.cat=cat;S.rounds=[];S.round=1;S.rolls++;
+  S.host=(S.rolls%2===1)?'f':'m';
+  S.prompt=draw(cat);S.followup='';
+  setAccent(cat);
+  const h=HOST[S.host];
+  $('#catChip').innerHTML='';
+  $('#catChip').append(`${cat.emoji} ${cat.name} `);
+  const sm=document.createElement('small');sm.textContent='· '+cat.tag;$('#catChip').append(sm);
+  const av=$('#avatar');av.textContent=h.initial;av.style.background=h.color;
+  $('#hostName').textContent=h.name+' says…';
+  renderSubs();updateTally();
+  $('#promptCard').classList.remove('hidden');
+  $('#startTalk').textContent='🎙️ My turn to talk';
+  scrollTo_('#promptCard');
+  setTimeout(()=>speak(S.prompt,S.host,$('#wave')),450);
+}
+function scrollTo_(sel){setTimeout(()=>$(sel).scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}),60)}
+
+/* ---------------- RECORDING ---------------- */
+function norm(t){return (t||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'\s]/g,' ').replace(/\s+/g,' ').trim()}
+
+function beginRound(n){
+  stopSpeech();
+  S.round=n;S.final='';S.interim='';S.finishing=false;S.fallback=false;S.chunks=[];
+  $('#resultCard').classList.add('hidden');$('#finalCard').classList.add('hidden');
+  $('#talkCard').classList.remove('hidden');
+  $('#fallbackNote').classList.add('hidden');
+  $('#live').innerHTML='';
+  $('#recText').textContent=n===1?'Your turn: talk!':'Follow-up: talk!';
+  $('#status').textContent='Keep going. There are no wrong answers.';
+  S.limitSecs=S.limit;
+  $('#time').textContent=fmt(S.limitSecs);
+  $('#ring').style.strokeDashoffset=0;
+  scrollTo_('#talkCard');
+  startCapture();
+  S.startTime=performance.now();S.recording=true;
+  clearInterval(S.tick);
+  S.tick=setInterval(()=>{
+    const el=(performance.now()-S.startTime)/1000,rem=S.limitSecs-el;
+    $('#time').textContent=fmt(Math.ceil(rem));
+    $('#ring').style.strokeDashoffset=402.1*Math.min(1,el/S.limitSecs);
+    if(rem<=0)stopRecording();
+  },250);
+}
+
+function startCapture(){
+  if(!SR){fallbackCapture('This browser cannot turn speech into text. Chrome or Edge can. You can still talk, and I will record you so you can listen back.');return}
+  try{
+    const rec=new SR();S.rec=rec;
+    rec.lang=S.accent;rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{
+      let interim='';
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const r=e.results[i];
+        if(r.isFinal)S.final+=r[0].transcript+' ';else interim+=r[0].transcript;
+      }
+      S.interim=interim;renderLive();
+    };
+    rec.onerror=e=>{
+      if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){
+        S.rec=null;fallbackCapture('I could not use the microphone for transcription. Check the browser permission. You can still talk and play yourself back.');
+      }
+    };
+    rec.onend=()=>{
+      if(S.recording&&S.rec===rec){setTimeout(()=>{try{rec.start()}catch(e){}},200)}
+      else if(S.finishing)finishRound();
+    };
+    rec.start();
+  }catch(e){S.rec=null;fallbackCapture('Speech recognition could not start here. You can still talk and play yourself back.')}
+}
+
+function fallbackCapture(msg){
+  S.fallback=true;
+  const n=$('#fallbackNote');n.textContent=msg;n.classList.remove('hidden');
+  $('#live').textContent='';
+  if(navigator.mediaDevices&&window.MediaRecorder){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+      const mr=new MediaRecorder(stream);S.media=mr;S.chunks=[];
+      mr.ondataavailable=e=>e.data.size&&S.chunks.push(e.data);
+      mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop())};
+      mr.start();
+    }).catch(()=>{});
+  }
+}
+
+function renderLive(){
+  const el=$('#live');el.textContent='';
+  el.append(document.createTextNode(S.final));
+  const i=document.createElement('span');i.className='interim';i.textContent=S.interim;el.append(i);
+  el.scrollTop=el.scrollHeight;
+}
+
+function stopRecording(){
+  if(!S.recording)return;
+  S.recording=false;S.finishing=true;
+  clearInterval(S.tick);
+  S.elapsed=(performance.now()-S.startTime)/1000;
+  if(S.media&&S.media.state!=='inactive'){try{S.media.stop()}catch(e){}}
+  if(S.rec){
+    try{S.rec.stop()}catch(e){}
+    setTimeout(()=>{if(S.finishing)finishRound()},1200);
+  }else{setTimeout(()=>{if(S.finishing)finishRound()},250)}
+}
+
+function stopAll(){
+  stopSpeech();
+  S.recording=false;S.finishing=false;clearInterval(S.tick);
+  if(S.rec){try{S.rec.onend=null;S.rec.abort()}catch(e){}S.rec=null}
+  if(S.media&&S.media.state!=='inactive'){try{S.media.stop()}catch(e){}}
+}
+
+/* ---------------- RESULTS ---------------- */
+function finishRound(){
+  if(!S.finishing)return;
+  S.finishing=false;
+  if(S.rec){try{S.rec.onend=null}catch(e){}S.rec=null}
+  const secs=Math.max(1,S.elapsed||1);
+  const text=(S.final+' '+S.interim).trim();
+  const has=!S.fallback&&!!SR;
+  const t=norm(text);
+  const words=has?(t?t.split(' ').length:0):null;
+  const used=S.cat.lang.map(p=>has?p.m.some(m=>t.includes(m)):false);
+  const links=has?[...new Set(t.match(LINK_RE)||[])]:[];
+  const r={secs,words,text,used,links,has};
+  S.rounds[S.round-1]=r;
+  S.totalSecs+=secs;updateTally();
+  showResults(r);
+}
+
+function showResults(r){
+  $('#talkCard').classList.add('hidden');
+  $('#resTitle').textContent=S.round===1?'How it went':'How the follow-up went';
+  $('#sTime').textContent=fmt(r.secs);
+  const wpm=r.has&&r.words!=null?Math.round(r.words/(r.secs/60)):null;
+  $('#sWords').textContent=r.has?r.words:'–';
+  $('#sPace').textContent=wpm!=null?wpm:'–';
+  let note='';
+  if(!r.has)note='I could not transcribe this one, so I can only tell you the time. Play yourself back below, and tick the phrases you used.';
+  else if(r.words<8)note='I barely caught anything. Check your microphone and try again, or simply keep practising out loud.';
+  else if(wpm<60)note='Slow and careful. Try to keep the ideas flowing, even with simple sentences. (Pace is approximate.)';
+  else if(wpm<90)note='A steady pace. Try joining ideas with because, although or whereas to sound more fluent. (Pace is approximate.)';
+  else if(wpm<=150)note='A comfortable, natural pace. Well done. (Pace is approximate.)';
+  else note='Fast! Make sure every word stays clear. (Pace is approximate.)';
+  $('#paceNote').textContent=note;
+
+  // phrases
+  const box=$('#phraseChips');box.innerHTML='';
+  S.cat.lang.forEach((p,i)=>{
+    if(!r.has){
+      const b=document.createElement('button');b.type='button';b.className='pchip';b.textContent=p.t;
+      b.onclick=()=>{b.classList.toggle('used');r.used[i]=b.classList.contains('used');phraseNote(r)};
+      box.append(b);
+    }else{
+      const s=document.createElement('span');s.className='pchip'+(r.used[i]?' used':'');s.textContent=p.t;box.append(s);
+    }
+  });
+  phraseNote(r);
+
+  // links
+  $('#linkBox').classList.toggle('hidden',!r.has);
+  const lb=$('#linkChips');lb.innerHTML='';
+  if(r.links.length)r.links.forEach(l=>{const s=document.createElement('span');s.className='lchip';s.textContent=l;lb.append(s)});
+  else{const s=document.createElement('span');s.className='small';s.textContent='None this time. Try because, although, however…';lb.append(s)}
+
+  // heard
+  $('#heard').textContent=r.has?(r.text||'(nothing was picked up)'):'Transcription is not available in this browser.';
+  const pl=$('#player');
+  if(S.audioURL){URL.revokeObjectURL(S.audioURL);S.audioURL=null}
+  if(!r.has&&S.chunks.length){
+    S.audioURL=URL.createObjectURL(new Blob(S.chunks,{type:S.chunks[0].type||'audio/webm'}));
+    pl.src=S.audioURL;pl.classList.remove('hidden');
+  }else pl.classList.add('hidden');
+  $('#heardNote').classList.toggle('hidden',!r.has);
+
+  // follow-up
+  const first=S.round===1;
+  $('#followBox').classList.toggle('hidden',!first);
+  $('#endRow').classList.toggle('hidden',first);
+  if(first){
+    const lead=(r.has&&r.words<12)?pick(SHORT_LEADS):pick(LEADS);
+    let body=pick(S.cat.follow);
+    if(r.has&&r.words>=12){const hit=KEYS.find(k=>k.re.test(norm(r.text)));if(hit&&Math.random()<.85)body=hit.q}
+    S.followup=lead+' '+body;
+    const other=S.host==='f'?'m':'f',h=HOST[other];
+    const av=$('#fuAvatar');av.textContent=h.initial;av.style.background=h.color;
+    $('#fuName').textContent=h.name+' has a follow-up…';
+    renderSubs();
+    setTimeout(()=>speak(S.followup,other,$('#fuWave')),900);
+  }
+  $('#resultCard').classList.remove('hidden');
+  scrollTo_('#resultCard');
+}
+
+function phraseNote(r){
+  const n=r.used.filter(Boolean).length,tot=S.cat.lang.length;
+  const el=$('#phraseNote');
+  if(!r.has)el.textContent=`You ticked ${n} of ${tot}.`;
+  else if(n===0)el.textContent='None of these came up. Pick one or two and try to slip them into your next answer.';
+  else if(n===tot)el.textContent=`All ${tot}. Impressive!`;
+  else el.textContent=`You used ${n} of ${tot}. Try the others next time.`;
+}
+
+function updateTally(){$('#tally').textContent=`Throws ${S.rolls} · Talk ${fmt(S.totalSecs)}`}
+
+/* ---------------- FINAL ---------------- */
+function showFinal(){
+  stopSpeech();
+  $('#resultCard').classList.add('hidden');
+  const rs=S.rounds.filter(Boolean);
+  const secs=rs.reduce((a,r)=>a+r.secs,0);
+  const has=rs.some(r=>r.has);
+  const words=rs.reduce((a,r)=>a+(r.words||0),0);
+  const ph=S.cat.lang.map((_,i)=>rs.some(r=>r.used[i])).filter(Boolean).length;
+  let msg=`You spoke for ${fmt(secs)}`;
+  if(has)msg+=`, about ${words} words`;
+  msg+=ph?`, and used ${ph} useful phrase${ph>1?'s':''}.`:'.';
+  msg+=rs.length>1?' You even answered the follow-up.':'';
+  $('#finalText').textContent=msg;
+  $('#rateMsg').textContent='';
+  document.querySelectorAll('.rate').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('#finalCard').classList.remove('hidden');
+  scrollTo_('#finalCard');
+}
+
+/* ---------------- EVENTS ---------------- */
+$('#rollBtn').onclick=roll;$('#diceBtn').onclick=roll;$('#againBtn').onclick=()=>{window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});setTimeout(roll,reduceMotion?0:350)};
+$('#startTalk').onclick=()=>beginRound(1);
+$('#answerFollow').onclick=()=>beginRound(2);
+$('#doneBtn').onclick=stopRecording;
+$('#finishHere').onclick=showFinal;
+$('#endBtn').onclick=showFinal;
+$('#replay').onclick=()=>speak(S.prompt,S.host,$('#wave'));
+$('#slow').onclick=()=>speak(S.prompt,S.host,$('#wave'),{rate:.7});
+$('#fuReplay').onclick=()=>speak(S.followup,S.host==='f'?'m':'f',$('#fuWave'));
+$('#skip').onclick=()=>{S.prompt=draw(S.cat);renderSubs();speak(S.prompt,S.host,$('#wave'))};
+$('#subsToggle').onchange=e=>{S.subs=e.target.checked;renderSubs()};
+document.querySelectorAll('.rate').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.rate').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  $('#rateMsg').textContent={1:"Honest. That is how everyone starts, and the second throw is always easier.",
+    2:"Solid. Next time, try to slip in one new phrase.",
+    3:"Brilliant! Challenge a friend to beat your time."}[b.dataset.r];
+});
+
+// settings
+const dlg=$('#settings');
+$('#openSettings').onclick=()=>dlg.showModal();
+S.limit=+store.get('limit',60);$('#optTime').value=String(S.limit);
+S.rate=+store.get('rate',.92);$('#optRate').value=S.rate;
+S.accent=store.get('accent','en-GB');$('#optAccent').value=S.accent;
+S.sfx=store.get('sfx',true);$('#optSfx').checked=S.sfx;
+$('#optTime').onchange=e=>{S.limit=+e.target.value;store.set('limit',S.limit)};
+$('#optRate').oninput=e=>{S.rate=+e.target.value;store.set('rate',S.rate)};
+$('#optAccent').onchange=e=>{S.accent=e.target.value;store.set('accent',S.accent)};
+$('#optSfx').onchange=e=>{S.sfx=e.target.checked;store.set('sfx',S.sfx)};
+['f','m'].forEach(w=>{$('#v'+w).onchange=e=>{store.set('voice_'+w,e.target.value);resolveVoices()}});
+$('#testF').onclick=()=>speak("Hello! I'm Ellie. Ready when you are.",'f',$('#wave'));
+$('#testM').onclick=()=>speak("Hi there! I'm Max. Let's get talking.",'m',$('#wave'));
+dlg.addEventListener('close',stopSpeech);
+
+if(!synth){$('#hint').textContent='Your browser cannot speak the prompts aloud, so subtitles will always be shown.'}
+})();
+</script>
+</body>
+</html>
