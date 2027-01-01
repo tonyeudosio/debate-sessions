@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 First · Series VII · A New Dawn</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4ea;--card:#fffdf9;--ink:#241f33;--mid:#625b73;--line:#eadfd0;--plum:#33265c;--coral:#b5452a;--amber:#f2b44c;--soft:#fdeedb;--ok:#1d6b45;--okbg:#e3f3e8;--no:#a3302a;--nobg:#fbe6e2}
+body.dusk{--bg:#17132a;--card:#211c38;--ink:#f1ecf7;--mid:#beb5d0;--line:#3b3459;--plum:#4a3a80;--coral:#ff9b7c;--amber:#f2b44c;--soft:#2d2748;--ok:#8fe0b0;--okbg:#1c3a2c;--no:#ffa9a0;--nobg:#45242a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+h1,h2,h3,summary{font-family:Fraunces,Georgia,serif}
+header{background:linear-gradient(180deg,#1f1a44 0%,#5b3470 45%,#c4563f 78%,#f2b44c 100%);color:#fff;text-align:center;padding:3rem 1rem 6rem;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:50%;bottom:-95px;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:#ffe3a1;box-shadow:0 0 70px 35px rgba(255,220,140,.55)}
+header h1{font-size:clamp(1.9rem,6vw,3.1rem);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+header p{max-width:620px;margin:.5rem auto 0;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.6);border-radius:30px;padding:.15rem .9rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;padding:.55rem}
+nav a,nav button{font:600 .8rem Inter,sans-serif;color:var(--ink);text-decoration:none;background:var(--soft);border:0;border-radius:30px;padding:.35rem .8rem;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:1.5rem 1rem 3rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem;margin-bottom:1.6rem;scroll-margin-top:70px}
+h2{font-size:1.4rem;color:var(--coral);margin-bottom:.6rem}
+.sub{color:var(--mid);margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line);vertical-align:top}
+details{border:1px solid var(--line);border-radius:12px;margin-bottom:.6rem;overflow:hidden}
+summary{cursor:pointer;padding:.7rem 1rem;background:var(--soft);font-size:1.05rem}
+details div{padding:.8rem 1rem}
+details ul{padding-left:1.1rem}
+details li{margin-bottom:.35rem}
+.trap{margin-top:.6rem;border-left:4px solid var(--amber);padding:.3rem .8rem}
+.text{background:var(--soft);border-radius:12px;padding:1rem 1.2rem;line-height:2.5;margin-bottom:1rem}
+.text h3{margin-bottom:.3rem}
+.q{padding:.8rem 0;border-bottom:1px solid var(--line)}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--mid);border-radius:8px;padding:.2rem .5rem;max-width:100%}
+.text input{width:9.5rem}
+.wide{width:min(22rem,100%)}
+.key{display:inline-block;background:var(--plum);color:#fff;font-weight:700;font-size:.78rem;border-radius:5px;padding:.05rem .5rem;letter-spacing:.06em}
+label.opt{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.25rem .8rem;border:1.5px solid var(--line);border-radius:30px;cursor:pointer}
+.good{background:var(--okbg)!important;border-color:var(--ok)!important}
+.bad{background:var(--nobg)!important;border-color:var(--no)!important}
+.fb{display:block;font-size:.88rem;line-height:1.5}
+.fb.y{color:var(--ok)}.fb.n{color:var(--no)}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.btn{font:600 .88rem Inter,sans-serif;border-radius:30px;padding:.5rem 1.2rem;cursor:pointer;border:2px solid var(--plum);background:var(--plum);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.score{font-weight:700}
+footer{text-align:center;color:var(--mid);font-size:.85rem;padding:0 1rem 2rem}
+@media(max-width:600px){section{padding:1rem}table{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">B2 First · Series VII · Part 1</span>
+  <h1>A New Dawn</h1>
+  <p>Grammar and Use of English: the structures that keep coming back. A result you didn't want tells you where to start.</p>
+</header>
+<nav>
+  <a href="#map">Exam map</a><a href="#guide">Grammar guide</a><a href="#warm">Warm-up</a><a href="#p1">Part 1</a><a href="#p2">Part 2</a><a href="#p3">Part 3</a><a href="#p4">Part 4</a><a href="#plan">My revision list</a>
+  <button type="button" onclick="document.body.classList.toggle('dusk')">Day / Dusk</button>
+</nav>
+<main>
+
+<section id="map">
+<h2>The exam at a glance</h2>
+<table>
+<tr><th>Paper</th><th>Time</th><th>What you do</th></tr>
+<tr><td><b>Reading and Use of English</b></td><td>1 h 15</td><td>7 parts, 52 questions. Parts 1–4 are Use of English.</td></tr>
+<tr><td><b>Writing</b></td><td>1 h 20</td><td>2 tasks of 140–190 words: a compulsory essay and one of your choice.</td></tr>
+<tr><td><b>Listening</b></td><td>about 40 min</td><td>4 parts, 30 questions.</td></tr>
+<tr><td><b>Speaking</b></td><td>14 min per pair</td><td>4 parts: interview, long turn, collaborative task, discussion.</td></tr>
+</table>
+<p class="sub" style="margin:.8rem 0 0">Today: Use of English. Reading, Writing, Listening and Speaking follow in the next parts of this series.</p>
+</section>
+
+<section id="guide">
+<h2>Ten structures worth mastering</h2>
+<p class="sub">Open one at a time. Read the examples aloud, then write one of your own.</p>
+
+<details open><summary>1 · Tenses: present and past</summary><div><ul>
+<li><b>Present perfect</b> (link with now): <i>I've lived here since 2020.</i></li>
+<li><b>Past simple</b> (finished time): <i>I moved here in 2020.</i></li>
+<li><b>Present perfect continuous</b> (duration): <i>She's been studying for three hours.</i></li>
+<li><b>Past perfect</b> (the earlier past): <i>The film had started when we arrived.</i></li>
+<li><b>used to / be used to / get used to</b>: <i>I used to smoke. I'm used to getting up early. You'll get used to it.</i></li>
+</ul><p class="trap"><b>Trap:</b> <i>since</i> + starting point, <i>for</i> + period.</p></div></details>
+
+<details><summary>2 · Talking about the future</summary><div><ul>
+<li><i>will</i> for predictions and instant decisions; <i>going to</i> for plans and evidence.</li>
+<li>Present continuous for arrangements: <i>I'm seeing the dentist on Monday.</i></li>
+<li>Future continuous: <i>This time tomorrow I'll be flying.</i></li>
+<li>Future perfect: <i>By June I will have finished.</i></li>
+</ul><p class="trap"><b>Trap:</b> no <i>will</i> after <i>when, as soon as, until</i>: <i>I'll call when I <b>arrive</b>.</i></p></div></details>
+
+<details><summary>3 · Conditionals and wishes</summary><div><ul>
+<li>Zero: <i>If you heat ice, it melts.</i></li>
+<li>First: <i>If it rains, we'll stay in.</i></li>
+<li>Second: <i>If I had time, I would help.</i></li>
+<li>Third: <i>If I had known, I would have come.</i></li>
+<li><i>I wish I knew</i> (now) · <i>I wish I had known</i> (past) · <i>I wish you would stop</i> (annoyance).</li>
+<li><i>unless</i> = if not · <i>I'd rather you didn't</i> · <i>It's time we left.</i></li>
+</ul><p class="trap"><b>Trap:</b> never <i>would</i> in the <i>if</i> clause of these patterns.</p></div></details>
+
+<details><summary>4 · Passive and causative</summary><div><ul>
+<li><i>be</i> + past participle: <i>The bridge is being repaired.</i></li>
+<li>Reporting passive: <i>He is said to be very rich.</i></li>
+<li>Causative: <i>I had my car serviced.</i> (someone else did it)</li>
+</ul><p class="trap"><b>Trap:</b> object before participle: <i>have <b>my hair cut</b></i>.</p></div></details>
+
+<details><summary>5 · Reported speech</summary><div><ul>
+<li>Move one tense back: <i>"I'm tired" → She said she was tired.</i></li>
+<li>Questions take statement order: <i>He asked me where I lived.</i></li>
+<li>Reporting verbs: <i>deny/suggest + -ing · refuse/offer + to · warn someone not to · accuse someone of · apologise for</i>.</li>
+</ul><p class="trap"><b>Trap:</b> <i>say something</i>, <i>tell someone</i>.</p></div></details>
+
+<details><summary>6 · Modal verbs</summary><div><ul>
+<li>Obligation: <i>must, have to</i>. No obligation: <i>don't have to, needn't</i>. Prohibition: <i>mustn't</i>.</li>
+<li>Deduction now: <i>She must be at home. It can't be true.</i></li>
+<li>Deduction about the past: <i>must / might / can't + have + participle</i>.</li>
+<li>Criticism: <i>You should have told me.</i></li>
+</ul><p class="trap"><b>Trap:</b> the opposite of deductive <i>must</i> is <i>can't</i>.</p></div></details>
+
+<details><summary>7 · Gerund or infinitive</summary><div><ul>
+<li>+ -ing: <i>enjoy, avoid, finish, mind, suggest, risk, can't help</i>, and after prepositions.</li>
+<li>+ to: <i>decide, hope, manage, afford, refuse, promise</i>.</li>
+<li>Meaning changes: <i>remember, forget, stop, try, regret</i>. <i>I stopped smoking</i> / <i>I stopped to smoke.</i></li>
+</ul><p class="trap"><b>Trap:</b> <i>look forward to <b>seeing</b> you</i> (here <i>to</i> is a preposition).</p></div></details>
+
+<details><summary>8 · Relative clauses</summary><div><ul>
+<li><i>who</i> (people), <i>which</i> (things), <i>whose</i> (possession), <i>where</i> (places).</li>
+<li>Extra information takes commas: <i>My brother, who lives in Soria, is a chef.</i></li>
+</ul><p class="trap"><b>Trap:</b> no <i>that</i> after a comma.</p></div></details>
+
+<details><summary>9 · Comparison and degree</summary><div><ul>
+<li><i>not as … as</i> · <i>far / much / a bit</i> + comparative · <i>the more, the better</i>.</li>
+<li><i>so</i> + adjective · <i>such (a)</i> + noun phrase.</li>
+<li><i>too</i> + adjective + <i>to</i> · adjective + <i>enough to</i>.</li>
+</ul><p class="trap"><b>Trap:</b> <i>such <b>a</b> good day</i>, but <i>such good weather</i>.</p></div></details>
+
+<details><summary>10 · Linkers</summary><div><ul>
+<li>Contrast: <i>although</i> + clause · <i>despite / in spite of</i> + noun or -ing.</li>
+<li>Purpose: <i>to, in order to, so that</i>. Reason: <i>because</i> + clause, <i>because of</i> + noun.</li>
+<li><i>in case</i> = as a precaution: <i>Take a coat in case it rains.</i></li>
+</ul><p class="trap"><b>Trap:</b> never <i>despite of</i>.</p></div></details>
+</section>
+
+<section id="warm"><h2>Warm-up: which one is right?</h2><p class="sub">Twelve quick choices to find your weak spots.</p><div class="qs"></div></section>
+<section id="p1"><h2>Part 1 · Multiple-choice cloze</h2><p class="sub">Choose the word which best fits each gap.</p><div class="qs"></div></section>
+<section id="p2"><h2>Part 2 · Open cloze</h2><p class="sub">Write <b>one word</b> in each gap.</p><div class="qs"></div></section>
+<section id="p3"><h2>Part 3 · Word formation</h2><p class="sub">Use the word in capitals to form a word that fits the gap.</p><div class="qs"></div></section>
+<section id="p4"><h2>Part 4 · Key word transformation</h2><p class="sub">Complete the second sentence so that it means the same as the first. Use <b>two to five words</b>, including the key word, and do not change it. Contractions count as the full words. The exam has six of these, worth up to 2 marks each; here are ten.</p><div class="qs"></div></section>
+
+<section id="plan"><h2>My revision list</h2><p id="planText">Check an exercise and the topics to revise will appear here.</p></section>
+</main>
+<footer>Original practice material, modelled on the Cambridge B2 First format · Tony's Corner — Tailor-Made English</footer>
+
+<script>
+// Warm-up: [sentence, options, correct index, topic]
+const warm=[
+["I ___ here since September.",["am working","have been working","work"],1,"Tenses"],
+["I'll ring you when I ___ home.",["will get","get","would get"],1,"Future forms"],
+["If she ___ harder, she would have passed.",["studied","would have studied","had studied"],2,"Conditionals and wishes"],
+["My bike ___ last night.",["was stolen","has stolen","stole"],0,"Passive and causative"],
+["He asked me where ___.",["did I live","I lived","do I live"],1,"Reported speech"],
+["The lights are off. They ___ be at home.",["mustn't","can't","don't have to"],1,"Modal verbs"],
+["I look forward to ___ from you.",["hear","hearing","be hearing"],1,"Gerund or infinitive"],
+["My aunt, ___ is 80, still swims.",["that","which","who"],2,"Relative clauses"],
+["It was ___ lovely day that we ate outside.",["so","such","such a"],2,"Comparison and degree"],
+["___ the rain, we enjoyed the walk.",["Despite","Although","Despite of"],0,"Linkers"],
+["I'm not used to ___ so early.",["get up","getting up","got up"],1,"Tenses"],
+["Yesterday I had my hair ___.",["cut","to cut","cutting"],0,"Passive and causative"]
+];
+const p1Text=["Second attempts","Failing an exam can come as a real {1}, but it often {2} out to be useful. A disappointing result {3} you exactly where your weak points are, something praise can never do. The first step is to {4} a careful look at your marks. Then, instead of studying everything at once, {5} yourself a realistic target each week. Teachers often {6} out that short, regular sessions work far better than long ones. It also helps to {7} in touch with other learners, who can support you when your motivation starts to fade. Above all, don't {8} up."];
+const p1=[[["strike","blow","kick","hit"],1],[["turns","comes","works","finds"],0],[["points","says","shows","indicates"],2],[["do","make","put","take"],3],[["set","put","lay","place"],0],[["mark","point","tell","show"],1],[["hold","follow","keep","save"],2],[["leave","give","drop","put"],1]];
+const p2Text=["New Year, new habits","Every January, millions of people promise themselves that this year will be different. {9} the first few days, enthusiasm is high. By February, however, many of {10} have gone back to their old habits. The problem is not usually a lack of willpower. It is that their goals are {11} vague to be useful. Someone {12} simply decides to 'improve their English' has no way of knowing whether they are succeeding. It is better to choose something you can measure, {13} as learning five new expressions a day. You should also tell a friend about your plan, {14} that you feel responsible to somebody else. And if you miss a day, there is no need {15} panic. What matters is not being perfect {16} carrying on."];
+const p2=[["for|during|in","Linkers"],["them","Reference words"],["too","Comparison and degree"],["who|that","Relative clauses"],["such","Linkers"],["so","Linkers"],["to","Gerund or infinitive"],["but","Linkers"]];
+const p3=[
+["Many candidates feel very ___ before the Speaking test.","NERVE","nervous"],
+["Examiners are not looking for ___.","PERFECT","perfection"],
+["What they value is your ___ to keep a conversation going.","ABLE","ability"],
+["A few mistakes are completely ___, even for strong candidates.","AVOID","unavoidable"],
+["Try not to answer too ___; add a reason or an example.","BRIEF","briefly"],
+["A little ___ helps when your partner hesitates.","ENCOURAGE","encouragement"],
+["Your ___ will improve if you read aloud every day.","PRONOUNCE","pronunciation"],
+["With patience, the results can be really ___.","IMPRESS","impressive"]];
+// [first sentence, KEY, before gap, after gap, answers, topic]
+const p4=[
+["I last saw Marta three years ago.","SEEN","I","three years.","have not seen Marta for|have not seen her for","Tenses"],
+["It's a pity I didn't study more.","WISH","I","more.","wish I had studied|wish I'd studied","Conditionals and wishes"],
+["We didn't leave early, so we missed the train.","WOULD","If we had left early, we","the train.","would not have missed|would have caught","Conditionals and wishes"],
+["Someone is repairing our roof this week.","HAVING","We","this week.","are having our roof repaired|are having the roof repaired","Passive and causative"],
+["'Did you enjoy the film?' she asked me.","IF","She asked me","the film.","if I had enjoyed|if I enjoyed|if I'd enjoyed","Reported speech"],
+["It's possible that Tom forgot the meeting.","MIGHT","Tom","the meeting.","might have forgotten|might have forgotten about","Modal verbs"],
+["The test was so difficult that I couldn't finish it.","TOO","The test was","finish.","too difficult for me to|too hard for me to","Comparison and degree"],
+["'I didn't break the window,' said Leo.","DENIED","Leo","the window.","denied breaking|denied having broken|denied that he had broken|denied he had broken","Reported speech"],
+["I'd prefer you not to smoke in here.","RATHER","I","smoke in here.","would rather you did not|'d rather you did not","Conditionals and wishes"],
+["People say the castle is over 900 years old.","SAID","The castle","over 900 years old.","is said to be","Passive and causative"]];
+
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/won't/g,"will not").replace(/can't/g,"cannot").replace(/n't/g," not").replace(/'re\b/g," are").replace(/'ve\b/g," have").replace(/[.,!?;]/g,"").replace(/\s+/g," ").trim();
+const box=id=>document.querySelector('#'+id+' .qs');
+const field=(n,cls)=>`<input class="${cls||''}" data-n="${n}" aria-label="Answer ${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+const sets={};
+
+box('warm').innerHTML=warm.map((q,i)=>`<div class="q" data-item="${i}">${i+1}. ${q[0]}<br>${q[1].map((o,j)=>`<label class="opt"><input type="radio" name="w${i}" value="${j}"> ${o}</label>`).join('')}<span class="fb"></span></div>`).join('');
+sets.warm=warm.map((q,i)=>({topic:q[3],answer:q[1][q[2]],get:()=>{const c=document.querySelector(`input[name=w${i}]:checked`);return c?q[1][+c.value]:''},el:()=>box('warm').children[i],mark:()=>{const c=document.querySelector(`input[name=w${i}]:checked`);return c&&c.parentElement}}));
+
+box('p1').innerHTML=`<div class="text"><h3>${p1Text[0]}</h3>${p1Text[1].replace(/\{(\d+)\}/g,(m,n)=>`<b>(${n})</b> <select data-n="${n}" aria-label="Gap ${n}"><option value="">choose</option>${p1[n-1][0].map((o,j)=>`<option>${'ABCD'[j]}. ${o}</option>`).join('')}</select>`)}</div><div class="notes"></div>`;
+sets.p1=p1.map((q,i)=>{const s=()=>document.querySelector(`#p1 select[data-n="${i+1}"]`);return{n:i+1,topic:"Vocabulary and collocations",answer:q[0][q[1]],get:()=>s().value.slice(3),el:null,mark:s}});
+
+box('p2').innerHTML=`<div class="text"><h3>${p2Text[0]}</h3>${p2Text[1].replace(/\{(\d+)\}/g,(m,n)=>`<b>(${n})</b> ${field(n)}`)}</div><div class="notes"></div>`;
+sets.p2=p2.map((q,i)=>{const s=()=>document.querySelector(`#p2 input[data-n="${i+9}"]`);return{n:i+9,topic:q[1],answer:q[0],get:()=>s().value,el:null,mark:s}});
+
+box('p3').innerHTML=p3.map((q,i)=>`<div class="q">${i+17}. ${q[0].replace('___',field(i+17))} <span class="key">${q[1]}</span><span class="fb"></span></div>`).join('');
+box('p4').innerHTML=p4.map((q,i)=>`<div class="q">${i+25}. ${q[0]} <span class="key">${q[1]}</span><br>${q[2]} ${field(i+25,'wide')} ${q[3]}<span class="fb"></span></div>`).join('');
+const typed=(id,i,topic,answer)=>({topic,answer,get:()=>box(id).children[i].querySelector('input').value,el:()=>box(id).children[i],mark:()=>box(id).children[i].querySelector('input')});
+sets.p3=p3.map((q,i)=>typed('p3',i,"Word formation",q[2]));
+sets.p4=p4.map((q,i)=>typed('p4',i,q[5],q[4]));
+
+const wrong={};
+function plan(){
+  const count={};
+  Object.values(wrong).flat().forEach(t=>count[t]=(count[t]||0)+1);
+  const list=Object.entries(count).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('planText').innerHTML=list.length?'Start at the top:<br>'+list.map(([t,n])=>`• <b>${t}</b> (${n} to review)`).join('<br>'):(Object.keys(wrong).length?'Nothing to review in what you have checked. Well done!':'Check an exercise and the topics to revise will appear here.');
+}
+function run(id,reveal){
+  let right=0;const miss=[],notes=[];
+  sets[id].forEach((it,k)=>{
+    const given=norm(it.get()),ok=it.answer.split('|').map(norm).includes(given),m=it.mark();
+    if(ok)right++;else if(given)miss.push(it.topic);
+    if(m){m.classList.remove('good','bad');if(given)m.classList.add(ok?'good':'bad')}
+    const show=ok?'✓ Correct':reveal?'Answer: '+it.answer.split('|').join(' / '):given?'✗ Try again':'';
+    if(it.el){const f=it.el().querySelector('.fb');f.textContent=show;f.className='fb '+(ok?'y':'n')}
+    else if(show)notes.push(`<span class="fb ${ok?'y':'n'}">(${it.n}) ${show}</span>`);
+  });
+  const n=document.querySelector('#'+id+' .notes');if(n)n.innerHTML=notes.join('');
+  document.querySelector('#'+id+' .score').textContent=`Score: ${right} / ${sets[id].length}`;
+  if(!reveal){wrong[id]=miss;plan()}
+}
+function reset(id){
+  const s=document.getElementById(id);
+  s.querySelectorAll('input').forEach(i=>{if(i.type==='radio')i.checked=false;else i.value=''});
+  s.querySelectorAll('select').forEach(e=>e.value='');
+  s.querySelectorAll('.good,.bad').forEach(e=>e.classList.remove('good','bad'));
+  s.querySelectorAll('.qs .fb').forEach(e=>e.textContent='');
+  const n=s.querySelector('.notes');if(n)n.innerHTML='';
+  s.querySelector('.score').textContent='';
+  delete wrong[id];plan();
+}
+Object.keys(sets).forEach(id=>document.getElementById(id).insertAdjacentHTML('beforeend',`<div class="bar"><button type="button" class="btn" onclick="run('${id}')">Check</button><button type="button" class="btn ghost" onclick="run('${id}',true)">Show answers</button><button type="button" class="btn ghost" onclick="reset('${id}')">Start again</button><span class="score" aria-live="polite"></span></div>`));
+</script>
+</body>
+</html>
